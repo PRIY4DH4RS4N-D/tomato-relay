@@ -1,0 +1,7 @@
+{
+  "streams": 50,
+  "provider": "local HTTP mock with 40ms delay",
+  "storage": "memory",
+  "clientP95": 655,
+  "gatewayP95": 2
+}
