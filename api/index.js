@@ -1,11 +1,11 @@
-import {redis,uid,read,save,change,append,create,issue,settings,fail} from '../lib/store.js'
-import {models,names} from '../lib/models.js'
+import {blob,redis,uid,read,save,change,append,create,issue,settings,fail} from '../lib/store.js'
+import {models,names,oidc} from '../lib/models.js'
 import {chat,later} from '../lib/chat.js'
 import {evaluate,refund} from '../lib/jobs.js'
 const env=process.env
 async function dispatch(req,res,path,b){
  const post=req.method==='POST',token=req.headers.authorization?.replace(/^Bearer /,'')||''
- if(path==='/health')return {ok:true,storage:redis?'Redis':'Temporary memory',providers:names.filter(n=>env[n.toUpperCase()+'_API_KEY']||env.VERCEL_OIDC_TOKEN),eval:env.ENABLE_EVAL_HOOKS==='1'}
+ if(path==='/health')return {ok:true,storage:blob?'Private Blob':redis?'Redis':'Temporary memory',providers:names.filter(n=>env[n.toUpperCase()+'_API_KEY']||oidc()),eval:env.ENABLE_EVAL_HOOKS==='1'}
  if(path==='/v1/models')return {object:'list',data:Object.values(models).map(id=>({id,object:'model'}))}
  if(post&&path==='/v1/chat/completions')return chat(b,token,/^fail-provider=(openai|gemini)$/.exec(req.headers['x-tomato-chaos'])?.[1],res)
  if(env.ENABLE_EVAL_HOOKS==='1'){
