@@ -4,6 +4,12 @@
 
 Relay routes OpenAI-compatible chat requests to OpenAI or Gemini. Teams get isolated keys, budgets, route policies and cache entries. The browser opens on labeled sample data. Connect with the deployment's admin token to load real traces. No credentials ship in the repository.
 
+## Two-minute tour
+
+1. Open **Policy demo** without signing in. Try the Hindi example, simulate a provider outage, then choose the blocked example. Redaction, policy checks and provider ordering share code with the gateway. Latencies and costs are illustrative. The demo makes no model calls.
+2. On **Overview**, select a latency bar to see the request timeline. Filter the trace explorer by Fallback, inspect a trace ID, or export the filtered JSON. The public dataset is synthetic.
+3. With an admin token, use **Teams & keys** to set token limits, cache lifetime and similarity, blocked topics and per-route overrides. **Prompt lab** shows accuracy, errors, latency and cost per version and provider.
+
 ## Run locally
 
 Use Node 22 or newer. Run `npm ci`, copy .env.example to .env and set a long random ADMIN_TOKEN and both provider keys. Run `node --env-file=.env local.js` and open http://localhost:3000. Local state resets at restart unless you supply a private Vercel Blob token or Upstash Redis credentials. Run `npm test` for isolated mock tests without keys.
@@ -35,7 +41,7 @@ Use the repository root as a Vercel project with the Other preset, public/ as st
 
 On 27 Dec 2026 the public page, health endpoint, authenticated team creation, private storage and trace retrieval were verified. Live Gemini 3.5 Flash Lite chat, streaming, OpenAI-to-Gemini fallback and refund tools passed. OpenAI model discovery succeeded but generation returned insufficient_quota. Two-provider evaluation remains blocked by OpenAI quota. Production evaluation hooks are enabled through January 31, 2027 IST. Live tests confirmed provider discovery, public team creation, topic denial, RPM enforcement and both exact and semantic cache hits (punctuation variant). Shadow sampling remains off.
 
-Nine local tests passed. With 50 concurrent SSE calls to a local 40 ms HTTP mock, **50/50 completed**. The p95 server overhead was **2 ms** and client p95 was **655 ms**. Server overhead subtracts upstream fetch through the last forwarded chunk, including forwarding work. Client time includes connection setup, queueing and upstream time. This benchmark uses in-memory state and does not predict Blob latency. Use RECORD=1 with npm test to regenerate benchmark.json.
+Thirteen local tests passed. With 50 concurrent SSE calls to a local 40 ms HTTP mock, **50/50 completed**. The p95 server overhead was **2 ms** and client p95 was **655 ms**. Server overhead subtracts upstream fetch through the last forwarded chunk, including forwarding work. Client time includes connection setup, queueing and upstream time. This benchmark uses in-memory state and does not predict Blob latency. Use RECORD=1 with npm test to regenerate benchmark.json.
 
 ## AI usage log
 

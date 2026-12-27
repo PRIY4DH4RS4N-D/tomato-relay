@@ -243,6 +243,360 @@
         font-size: 29px;
       }
     }
+
+    :root {
+      --pine: #154d3d;
+      --line: #dde6df;
+      --coral: #ff805e;
+    }
+    body {
+      background: #f3f6f3;
+      color: #192e27;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    }
+    header {
+      background: #102d26;
+    }
+    header div {
+      padding-block: 16px;
+    }
+    header small {
+      border-left: 1px solid #527369;
+      padding-left: 15px;
+    }
+    header div,
+    main {
+      max-width: 1220px;
+    }
+    article {
+      border-color: var(--line);
+      box-shadow: 0px 2px 3px #182f231f;
+    }
+    article h2 {
+      letter-spacing: -0.45px;
+    }
+    nav {
+      gap: 24px;
+      overflow: auto;
+      flex-wrap: nowrap;
+    }
+    nav button {
+      white-space: nowrap;
+    }
+    .grid article {
+      position: relative;
+    }
+    .grid article small {
+      font-weight: 600;
+    }
+    .grid article:first-child {
+      background: var(--pine);
+    }
+    .grid article:after {
+      position: absolute;
+      right: 15px;
+      top: 14px;
+      font-size: 19px;
+      text-align: center;
+      width: 34px;
+      line-height: 34px;
+      border-radius: 10px;
+      background: #edf5ef;
+      color: var(--pine);
+      content: "\2197";
+    }
+    .grid article:first-child:after {
+      content: "\21c4";
+      background: #376756;
+      color: #d2ffb0;
+    }
+    .grid article:nth-child(2):after {
+      content: "\25f7";
+    }
+    .grid article:nth-child(3):after {
+      content: "%";
+      font-size: 15px;
+    }
+    .grid article:last-child:after {
+      content: "\20b9";
+    }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+      gap: 16px;
+    }
+    #bars {
+      height: 148px;
+      margin: 12px 0;
+    }
+    #bars div {
+      cursor: pointer;
+    }
+    #bars .miss {
+      background: #aebbb8;
+    }
+    #ring {
+      width: 128px;
+      aspect-ratio: 1;
+      border-radius: 100%;
+      padding: 15px;
+      margin: auto;
+      flex-shrink: 0;
+    }
+    #ring div {
+      background: white;
+      border-radius: 50%;
+      height: 100%;
+      display: grid;
+      place-content: center;
+      text-align: center;
+    }
+    #ring b {
+      margin: 0;
+      font-size: 24px;
+    }
+    #mix {
+      align-items: center;
+      display: flex;
+      gap: 18px;
+      min-height: 170px;
+    }
+    #legend {
+      flex: 1;
+      min-width: 108px;
+    }
+    #legend p {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      gap: 7px;
+    }
+    #legend span {
+      border-radius: 50%;
+      width: 9px;
+      height: 9px;
+    }
+    #legend strong {
+      margin-left: auto;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    .preview {
+      background: #e3f2e8;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 17px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      color: #27533f;
+    }
+    .preview strong {
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    .preview button {
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .link {
+      background: transparent;
+      color: #176549;
+      text-decoration: underline;
+      padding: 4px;
+    }
+    .tag {
+      background: #e5f6eb;
+      color: #155842;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .Failed {
+      color: #9d2721;
+      background: #ffe8df;
+    }
+    .Fallback {
+      color: #80500d;
+      background: #ffefc7;
+    }
+    .Cached {
+      background: #eaf1ff;
+      color: #385399;
+    }
+    dialog {
+      width: min(500px, 94%);
+      border: 0;
+      border-radius: 16px;
+      padding: 26px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #08261dd1;
+    }
+    dialog p {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    #detail ol {
+      padding-left: 20px;
+      line-height: 2;
+    }
+    #search {
+      width: 230px;
+    }
+    #filterRow {
+      margin-bottom: 12px;
+    }
+    #filterRow h2 {
+      margin: 0;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      margin: 8px 0 16px;
+      line-height: 1.6;
+    }
+    #masked {
+      background: #153f33;
+      color: white;
+      min-height: 76px;
+      padding: 18px;
+      border-radius: 10px;
+      line-height: 1.6;
+    }
+    #labOutput {
+      line-height: 1.7;
+    }
+    #labOutput b {
+      font-size: 22px;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    #teams td:first-child {
+      font-weight: 600;
+    }
+    td {
+      font-variant-numeric: tabular-nums;
+    }
+    #lab select,
+    #lab input {
+      width: 100%;
+    }
+    #lab label {
+      flex: 1;
+      min-width: 140px;
+    }
+    #lab textarea {
+      display: block;
+    }
+    @media (max-width: 880px) {
+      .split {
+        display: block;
+      }
+      #mix {
+        max-width: 400px;
+        margin: auto;
+        min-height: 140px;
+      }
+      .preview {
+        flex-wrap: wrap;
+      }
+      .preview button {
+        margin-left: 0;
+      }
+      .grid article:after {
+        display: none;
+      }
+      nav {
+        gap: 14px;
+        font-size: 13px;
+      }
+      header small {
+        display: none;
+      }
+      header input {
+        width: 130px;
+      }
+      #search {
+        width: 100%;
+      }
+      #bars {
+        gap: 2px;
+      }
+      .grid b {
+        font-size: 21px;
+      }
+      #health {
+        width: 100%;
+      }
+    }
+    #advanced h2 {
+      margin-top: 24px;
+    }
+    #routeTable {
+      margin: 16px 0;
+    }
+    #advanced select {
+      max-width: 210px;
+    }
+    #advanced label {
+      min-width: 0;
+    }
+    #legend p {
+      white-space: nowrap;
+    }
+    @media (max-width: 620px) {
+      header div {
+        display: grid;
+        grid-template-columns: 28px 1fr auto;
+        gap: 10px;
+      }
+      header strong {
+        grid-column: 2/4;
+      }
+      header #token {
+        grid-column: 1/3;
+        width: 100%;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 0 16px;
+      }
+      nav button {
+        padding: 9px 0;
+      }
+      .preview {
+        gap: 9px;
+      }
+      .preview button {
+        width: 100%;
+      }
+      .grid article {
+        margin: 0;
+      }
+      .grid {
+        margin-bottom: 12px;
+        gap: 10px;
+      }
+      #bars {
+        height: 120px;
+      }
+      #bars + div {
+        font-size: 10px;
+        gap: 4px;
+        justify-content: space-between;
+      }
+      #bars + div small {
+        font-size: 11px;
+      }
+    }
   </style>
   <header>
     <div>
@@ -263,27 +617,66 @@
     </div>
     <nav>
       <button class="on">Overview</button><button>Teams & keys</button
-      ><button>Prompt lab</button><button>Playground</button>
+      ><button>Prompt lab</button><button>Playground</button
+      ><button>Policy demo</button>
     </nav>
     <p role="status" id="note"></p>
     <section>
+      <div class="preview" id="welcome">
+        <strong>Explore without an API key</strong
+        ><span
+          >Test redaction, blocked topics and failover in your browser.</span
+        ><button id="try">Try the policy demo &rarr;</button>
+      </div>
       <div class="grid" id="cards"></div>
-      <article>
-        <div class="row">
-          <h2>Request latency</h2>
-          <small class="push"
-            >● OpenAI &nbsp; <span style="color: #c9512f">● Gemini</span> ·
-            latest 48 requests (ms)</small
-          >
-        </div>
-        <div id="bars"></div>
-      </article>
+      <div class="split">
+        <article>
+          <div class="row">
+            <h2>Request latency</h2>
+            <small class="push"
+              >● OpenAI &nbsp; <span style="color: #c9512f">● Gemini</span> ·
+              latest 48 requests (ms)</small
+            >
+          </div>
+          <div id="bars"></div>
+          <div class="row">
+            <small>Oldest</small
+            ><small class="push">Select a bar for details</small
+            ><small class="push">Newest</small>
+          </div>
+        </article>
+        <article>
+          <h2>Request outcomes</h2>
+          <div id="mix">
+            <div id="ring">
+              <div><b id="success"></b><small>Success</small></div>
+            </div>
+            <div id="legend"></div>
+          </div>
+        </article>
+      </div>
       <article>
         <h2>Team performance</h2>
         <div id="teams"></div>
       </article>
       <article>
-        <h2>Recent traces</h2>
+        <div id="filterRow" class="row">
+          <h2>Trace explorer</h2>
+          <input
+            type="search"
+            placeholder="Search ID, team, route..."
+            aria-label="Search traces"
+            id="search"
+            class="push"
+          /><select aria-label="Outcome" id="outcome">
+            <option value="">All outcomes</option>
+            <option>Direct</option>
+            <option>Cached</option>
+            <option>Fallback</option>
+            <option>Failed</option></select
+          ><button id="export">Export JSON</button>
+        </div>
+        <small id="count"></small>
         <div id="traces"></div>
       </article>
       <article>
@@ -316,6 +709,55 @@
       <article>
         <h2>Manage teams</h2>
         <div id="manage"></div>
+        <div id="advanced" hidden>
+          <h2>Policy settings</h2>
+          <form id="settings">
+            <label>Team<select id="target"></select></label
+            ><label
+              >Token limit<input
+                type="number"
+                id="limit"
+                min="0"
+                required /></label
+            ><label
+              >Cache TTL (s)<input
+                type="number"
+                id="ttl"
+                min="0"
+                max="86400"
+                required /></label
+            ><label
+              >Similarity<input
+                id="threshold"
+                type="number"
+                min="0"
+                max="1"
+                step="0.01"
+                required /></label
+            ><label
+              >Blocked topics<input
+                id="blocked"
+                placeholder="Comma-separated topics" /></label
+            ><button>Save settings</button>
+          </form>
+          <h2>Route override</h2>
+          <form id="override">
+            <label
+              >Route name<input
+                id="routeName"
+                pattern="[a-zA-Z0-9_.\-]{1,64}"
+                required
+                value="refund" /></label
+            ><label
+              >Policy<select id="routePolicy">
+                <option>fastest</option>
+                <option>cheapest</option>
+                <option>quality</option>
+              </select></label
+            ><button>Save route</button>
+          </form>
+          <div id="routeTable"></div>
+        </div>
       </article>
     </section>
     <section hidden>
@@ -345,7 +787,7 @@
             required
           /><button>Run evaluation</button>
         </form>
-        <pre id="report"></pre>
+        <div id="report"></div>
       </article>
     </section>
     <section hidden>
@@ -376,8 +818,64 @@
         <pre id="out"></pre>
       </article>
     </section>
+
+    <section hidden id="lab">
+      <div class="split">
+        <article>
+          <h2>Preview a request</h2>
+          <p>
+            Runs locally using the gateway?s redaction and routing rules. No
+            text leaves your browser and no model is called.
+          </p>
+          <label
+            >Message<textarea id="inputText" rows="4" maxlength="2000">
+My order is late. Contact me on +91 98765 43210 or sam@example.com.</textarea>
+          </label>
+          <div class="row">
+            <label
+              >Policy<select id="rule">
+                <option>quality</option>
+                <option>cheapest</option>
+                <option>fastest</option>
+              </select></label
+            >
+            <label
+              >Simulated outage<select id="down">
+                <option>openai</option>
+                <option>gemini</option>
+                <option value="">None</option>
+              </select></label
+            >
+            <label>Blocked topics<input id="topics" value="gambling" /></label>
+          </div>
+          <p class="row">
+            <button id="hindi">Hindi example</button
+            ><button id="deny">Blocked example</button
+            ><button id="reset">Reset</button>
+          </p>
+          <h2>Redacted message</h2>
+          <pre id="masked"></pre>
+        </article>
+        <article>
+          <h2>Routing decision</h2>
+          <div id="labOutput" aria-live="polite"></div>
+          <small
+            >Illustrative latency &middot; OpenAI 900 ms, Gemini 800 ms. Cost
+            uses a 128-token reply and estimated input.</small
+          >
+        </article>
+      </div>
+    </section>
+    <dialog id="inspector">
+      <form method="dialog">
+        <h2>Request detail</h2>
+        <button class="push">Close</button>
+      </form>
+      <div id="detail"></div>
+    </dialog>
   </main>
-  <script>
+  <script type="module">
+    import { clean, blocked, sequence, price } from "/rules.js";
     const $ = (id) => document.getElementById(id),
       money = (x) => "₹" + x.toFixed(4),
       pct = (x) => (100 * x).toFixed(1) + "%";
@@ -386,6 +884,10 @@
       (b, i) =>
         (b.onclick = () => {
           nav.forEach((x) => x.classList.toggle("on", x === b));
+          document.querySelector("h1").textContent = i
+            ? b.textContent
+            : "Gateway overview";
+          $("note").textContent = "";
           document
             .querySelectorAll("section")
             .forEach((s, j) => (s.hidden = i !== j));
@@ -447,10 +949,220 @@
       $("apiKey").value = x.api_key;
       $("key").textContent = "Save this key now: " + x.api_key;
     }
+
+    $("try").onclick = () => nav.at(-1).click();
+    function preview() {
+      const text = $("inputText").value;
+      const masked = clean(text);
+      $("masked").textContent = masked;
+      const denied = blocked(text, $("topics").value.split(","));
+      const ordered = sequence(
+        $("rule").value,
+        "auto",
+        { openai: "openai", gemini: "gemini" },
+        { openai: { ms: 900 }, gemini: { ms: 800 } },
+      );
+      const selected = ordered.find((n) => n !== $("down").value);
+      $("labOutput").replaceChildren(
+        make(
+          "b",
+          denied ? "Blocked" : selected === ordered[0] ? "Direct" : "Fallback",
+        ),
+        make(
+          "p",
+          denied
+            ? "A blocked topic matched. No provider receives the message."
+            : ordered[0] === selected
+              ? "Sent to " + selected + " in this simulation."
+              : ordered[0] + " unavailable \u2192 " + selected,
+        ),
+        make(
+          "p",
+          "Identifiers masked \u00b7 " +
+            (masked.match(/\[(?:PHONE|EMAIL|PAN|AADHAAR)\]/g) || []).length,
+        ),
+        make(
+          "p",
+          "Estimated cost \u00b7 " +
+            money(
+              denied ? 0 : price(selected, Math.ceil(masked.length / 3), 128),
+            ),
+        ),
+      );
+    }
+    $("lab").oninput = preview;
+    $("reset").onclick = () => {
+      for (const id of ["inputText", "topics"])
+        $(id).value = $(id).defaultValue;
+      $("rule").selectedIndex = $("down").selectedIndex = 0;
+      preview();
+    };
+    $("hindi").onclick = () => {
+      $("inputText").value =
+        "\u0915\u0943\u092a\u092f\u093e \u096f\u096e\u096d\u096c\u096b\u096a\u0969\u0968\u0967\u0966 \u092a\u0930 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0902\u0964";
+      preview();
+    };
+    $("deny").onclick = () => {
+      $("topics").value = "gambling";
+      $("inputText").value = "Show me gambling websites.";
+      preview();
+    };
+    preview();
+    const outcome = (x) =>
+      x.status >= 400
+        ? "Failed"
+        : x.cache
+          ? "Cached"
+          : x.fallback
+            ? "Fallback"
+            : "Direct";
+    function inspect(x) {
+      const list = make("ol", "");
+      for (const a of x.attempts || [])
+        list.append(
+          make(
+            "li",
+            a.provider + " \u00b7 " + a.outcome + " \u00b7 " + a.ms + " ms",
+          ),
+        );
+      if (!list.children.length)
+        list.append(
+          make(
+            "li",
+            x.cache
+              ? (x.cacheType || "Cached") + " hit"
+              : x.reason || "Attempt details unavailable",
+          ),
+        );
+      $("detail").replaceChildren(
+        make("p", x.id),
+        make(
+          "p",
+          outcome(x) + " \u00b7 HTTP " + x.status + " \u00b7 " + x.ms + " ms",
+        ),
+        list,
+        make(
+          "p",
+          "Route " +
+            (x.route || "\u2014") +
+            " \u00b7 " +
+            x.tokens +
+            " tokens \u00b7 " +
+            money(x.cost || 0),
+        ),
+        make("small", new Date(x.at).toLocaleString()),
+      );
+      $("inspector").showModal();
+    }
+    function explore(r, t) {
+      const stats = ["Direct", "Cached", "Fallback", "Failed"].map(
+        (label) => r.filter((x) => outcome(x) === label).length,
+      );
+      const colors = ["#23634f", "#75a7e6", "#f0bb55", "#da5241"];
+      let stop = 0;
+      const segments = stats.map((n, i) => {
+        const start = stop;
+        stop += (100 * n) / (r.length || 1);
+        return colors[i] + " " + start + "% " + stop + "%";
+      });
+      $("ring").style.background = r.length
+        ? "conic-gradient(" + segments.join(",") + ")"
+        : "#edf0ea";
+      $("success").textContent = r.length
+        ? Math.round(100 * (1 - stats[3] / r.length)) + "%"
+        : "\u2014";
+      $("legend").replaceChildren(
+        ...stats.map((n, i) => {
+          const row = make("p", ""),
+            dot = make("span", "");
+          dot.style.background = colors[i];
+          row.append(
+            dot,
+            ["Direct", "Cached", "Fallback", "Failed"][i],
+            make("strong", n),
+          );
+          return row;
+        }),
+      );
+      const team = (x) => t.find((y) => y.id === x.team)?.name || "\u2014";
+      let rows;
+      function update() {
+        const term = $("search").value.trim().toLowerCase();
+        rows = r.filter(
+          (x) =>
+            (!$("outcome").value || outcome(x) === $("outcome").value) &&
+            [x.id, team(x), x.route, x.provider, x.status]
+              .join(" ")
+              .toLowerCase()
+              .includes(term),
+        );
+        $("count").textContent =
+          rows.length + " matching requests \u00b7 most recent first";
+        table(
+          "traces",
+          [
+            "Trace ID",
+            "Time",
+            "Team",
+            "Route",
+            "Provider",
+            "Status",
+            "Tokens",
+            "Latency",
+            "Cost",
+            "Result",
+          ],
+          rows.map((x) => {
+            const tag = make("span", outcome(x));
+            tag.className = "tag " + outcome(x);
+            const link = action(x.id.slice(0, 10), () => inspect(x));
+            link.className = "link";
+            link.title = x.id;
+            return [
+              link,
+              new Date(x.at).toLocaleTimeString(),
+              team(x),
+              x.route,
+              x.provider,
+              x.status,
+              x.tokens,
+              x.ms + " ms",
+              money(x.cost || 0),
+              tag,
+            ];
+          }),
+        );
+      }
+      $("search").oninput = $("outcome").onchange = update;
+      $("export").onclick = () => {
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(rows, null, 2)], {
+            type: "application/json",
+          }),
+        );
+        const a = make("a", "");
+        a.href = url;
+        a.download = "relay-traces.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      update();
+    }
     function draw({ traces: r, teams: t, shadow, prompts }, sample = false) {
+      if (sample)
+        for (const team of t) {
+          const rows = r.filter((x) => x.team === team.id),
+            times = rows.map((x) => x.ms).sort((a, b) => a - b);
+          team.p50 = times[Math.ceil(times.length * 0.5) - 1];
+          team.p95 = times[Math.ceil(times.length * 0.95) - 1];
+          team.errors =
+            rows.filter((x) => x.status >= 400).length / rows.length;
+          team.cost = rows.reduce((n, x) => n + x.cost, 0);
+        }
       $("mode").textContent = sample
         ? "Sample data · connect to view live"
         : "Live · last " + r.length + " traces";
+      $("welcome").hidden = !sample;
       const sorted = r.map((x) => x.ms).sort((a, b) => a - b);
       $("cards").replaceChildren(
         ...[
@@ -480,6 +1192,17 @@
             bar.style.height =
               Math.max(2, (100 * x.ms) / Math.max(...sorted, 1)) + "%";
             if (x.provider === "gemini") bar.className = "alt";
+            if (!x.provider) bar.className = "miss";
+            bar.tabIndex = 0;
+            bar.role = "button";
+            bar.setAttribute("aria-label", x.id + " \u00b7 " + x.ms + " ms");
+            bar.onclick = () => inspect(x);
+            bar.onkeydown = (e) => {
+              if (["Enter", " "].includes(e.key)) {
+                e.preventDefault();
+                inspect(x);
+              }
+            };
             return bar;
           }),
       );
@@ -495,39 +1218,7 @@
           money(x.cost) + " / ₹" + x.budget_inr,
         ]),
       );
-      table(
-        "traces",
-        [
-          "Time",
-          "Team",
-          "Route",
-          "Model provider",
-          "Status",
-          "Tokens",
-          "Latency",
-          "Result",
-          "Trace ID",
-        ],
-        r
-          .slice(0, 30)
-          .map((x) => [
-            new Date(x.at).toLocaleTimeString(),
-            t.find((y) => y.id === x.team)?.name,
-            x.route,
-            x.provider,
-            x.status,
-            x.tokens,
-            x.ms + " ms",
-            x.status >= 400
-              ? "Failed"
-              : x.cache
-                ? "Cached"
-                : x.fallback
-                  ? "Fallback"
-                  : "Direct",
-            x.id,
-          ]),
-      );
+      explore(r, t);
       table(
         "shadow",
         ["Parent", "Candidate", "Latency", "Cost", "Exact match"],
@@ -539,11 +1230,38 @@
           String(x.same),
         ]),
       );
+      for (const id of ["create", "publish", "compare", "refund"]) {
+        const form = $(id);
+        form.querySelector("button").disabled = sample;
+        form.title = sample ? "Connect an admin token to use this action." : "";
+      }
       if (sample) {
         $("manage").textContent =
           "Connect with your admin token to edit teams.";
         return;
       }
+      $("advanced").hidden = !t.length;
+      const selected = $("target").value;
+      $("target").replaceChildren(...t.map((x) => new Option(x.name, x.id)));
+      if (t.some((x) => x.id === selected)) $("target").value = selected;
+      $("target").onchange = () => {
+        const x = t.find((y) => y.id === $("target").value);
+        if (!x) return;
+        $("limit").value = x.token_budget;
+        $("ttl").value = x.ttl;
+        $("threshold").value = x.threshold;
+        $("blocked").value = x.blocked_topics.join(", ");
+        table(
+          "routeTable",
+          ["Team", "Route", "Policy"],
+          Object.entries(x.routes).map(([route, policy]) => [
+            x.name,
+            route,
+            policy,
+          ]),
+        );
+      };
+      $("target").onchange();
       table(
         "manage",
         ["Team", "Budget ₹", "RPM", "Policy", "Update", "Keys"],
@@ -620,6 +1338,9 @@
       draw(await api("/api/dashboard"));
       $("connect").textContent = "Refresh";
     };
+    $("token").onkeydown = (e) => {
+      if (e.key === "Enter") $("connect").click();
+    };
     $("connect").onclick = () => run(refresh);
     function form(id, fn) {
       $(id).onsubmit = (e) => {
@@ -635,6 +1356,29 @@
         });
       };
     }
+    form("settings", async () => {
+      await api(
+        "/api/teams/" + $("target").value,
+        {
+          token_budget: +$("limit").value,
+          ttl: +$("ttl").value,
+          threshold: +$("threshold").value,
+          blocked_topics: $("blocked")
+            .value.split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
+        },
+        "PATCH",
+      );
+      await refresh();
+    });
+    form("override", async () => {
+      await api("/api/teams/" + $("target").value + "/routes", {
+        route: $("routeName").value,
+        policy: $("routePolicy").value,
+      });
+      await refresh();
+    });
     form("create", async (f) => {
       showKey(
         await api("/api/teams", {
@@ -671,7 +1415,27 @@
         await new Promise((r) => setTimeout(r, 1000));
         const j = await api("/api/evals/" + job.id);
         if (j.status !== "queued") {
-          $("report").textContent = JSON.stringify(j, null, 2);
+          if (j.rows)
+            table(
+              "report",
+              [
+                "Version",
+                "Provider",
+                "Accuracy",
+                "Errors",
+                "Mean latency",
+                "Cost",
+              ],
+              j.rows.map((x) => [
+                x.v,
+                x.provider,
+                pct(x.accuracy),
+                x.errors,
+                Math.round(x.ms) + " ms",
+                money(x.cost),
+              ]),
+            );
+          else $("report").textContent = j.error || j.status;
           break;
         }
       }
@@ -722,10 +1486,36 @@
           team: i % 3,
           route: "default",
           provider: i % 3 ? "openai" : "gemini",
-          tokens: 140 + i * 3,
+          tokens: i % 6 && i % 19 !== 4 ? 140 + i * 3 : 0,
           ms: i % 6 ? 90 + ((i * 123) % 430) : 12,
-          cache: i % 6 === 0,
-          status: 200,
+          cache: i % 6 === 0 && i % 19 !== 4,
+          status: i % 19 === 4 ? 429 : 200,
+          fallback: i % 11 === 2 && i % 6 !== 0 && i % 19 !== 4,
+          cost:
+            i % 6 && i % 19 !== 4
+              ? price(i % 3 ? "openai" : "gemini", 80, 60 + i * 3)
+              : 0,
+          attempts:
+            i % 6 === 0 && i % 19 !== 4
+              ? []
+              : i % 19 === 4
+                ? [{ provider: "gateway", outcome: "rpm_exceeded", ms: 0 }]
+                : [
+                    ...(i % 11 === 2
+                      ? [
+                          {
+                            provider: i % 3 ? "gemini" : "openai",
+                            outcome: "simulated outage",
+                            ms: 0,
+                          },
+                        ]
+                      : []),
+                    {
+                      provider: i % 3 ? "openai" : "gemini",
+                      outcome: "accepted",
+                      ms: 80 + ((i * 123) % 430),
+                    },
+                  ],
           id: "sample-" + i,
         })),
         shadow: [],

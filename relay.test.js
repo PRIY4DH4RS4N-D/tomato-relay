@@ -30,6 +30,10 @@ const mock = createServer(async (req, res) => {
     res.writeHead(429);
     return res.end();
   }
+  if (raw.includes("upstream_failure") && req.url.startsWith("/gemini")) {
+    res.writeHead(503);
+    return res.end();
+  }
   const usage = { prompt_tokens: 10, completion_tokens: 3, total_tokens: 13 };
   if (b.stream) {
     await new Promise((r) => setTimeout(r, 40));
@@ -251,4 +255,68 @@ test("public teams share a limit and lose access when evaluation closes", async 
   } finally {
     process.env.ENABLE_EVAL_HOOKS = "1";
   }
+});
+
+test("mask grouped identifiers and normalize blocked words", async () => {
+  const { clean, blocked } = await import("./public/rules.js");
+  assert.equal(clean("8123 4567 8901"), "[AADHAAR]");
+  assert.equal(clean("+91 987-654-3210"), "[PHONE]");
+  assert.ok(blocked("football bet\u200bting", ["betting"]));
+});
+test("trace explains failover without persisting input or phone numbers", async () => {
+  const key = await team();
+  const result = await request(
+    key,
+    "sensitive_message",
+    { route: "9876543210", model: "openai" },
+    { "X-Tomato-Chaos": "fail-provider=openai" },
+  );
+  const trace = (await api("/api/dashboard")).traces.find(
+    (t) => t.id === result.tomato.trace_id,
+  );
+  assert.deepEqual(
+    trace.attempts.map((a) => a.outcome),
+    ["simulated outage", "accepted"],
+  );
+  assert.doesNotMatch(JSON.stringify(trace), /9876543210|sensitive_message/);
+});
+test("route settings select providers and revocation stops the key", async () => {
+  const team = await api("/api/teams", { policy: "cheapest" });
+  const base = "/api/teams/" + team.team_id;
+  await api(base + "/routes", { route: "support", policy: "quality" });
+  const result = await request(team.api_key, "route test", {
+    route: "support",
+  });
+  assert.equal(result.tomato.provider, "openai");
+  const dashboard = await api("/api/dashboard");
+  const digest = dashboard.teams.find((t) => t.id === team.team_id).keys[0];
+  const deleted = await fetch(origin + base + "/keys/" + digest, {
+    method: "DELETE",
+    headers: { authorization: "Bearer test-admin" },
+  });
+  assert.equal(deleted.status, 200);
+  assert.equal((await request(team.api_key, "denied")).status, 401);
+});
+test("5xx opens the circuit and a single successful probe restores it", async () => {
+  const key = await team();
+  for (let i = 0; i < 2; i++) {
+    const out = await request(key, "upstream_failure");
+    assert.equal(out.tomato.provider, "openai");
+  }
+  const n = seen.length;
+  const bypass = await request(key, "normal");
+  assert.equal(bypass.tomato.provider, "openai");
+  assert.equal(seen.length - n, 1);
+  const now = Date.now;
+  try {
+    Date.now = () => now() + 31000;
+    const { infer } = await import("./lib/models.js");
+    const params = { messages: [{ role: "user", content: "probe" }] };
+    const probe = infer("gemini", params);
+    await assert.rejects(infer("gemini", params), /circuit_open/);
+    await probe;
+  } finally {
+    Date.now = now;
+  }
+  assert.equal((await request(key, "normal")).tomato.provider, "gemini");
 });
