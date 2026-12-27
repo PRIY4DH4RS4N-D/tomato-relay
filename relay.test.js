@@ -169,7 +169,7 @@ test("eval comparison, promotion and variable interpolation", async () => {
   for (const template of ["first", "next {{style}}"])
     await api("/api/prompts", { id: "p", template });
   await api("/api/prompts/p/2/promote", {});
-  await request(await team(), "hi", {
+  await request((await api("/api/teams", {})).api_key, "hi", {
     prompt_id: "p",
     prompt_variables: { style: "brief" },
   });
@@ -233,4 +233,22 @@ test("50 concurrent SSE completions", async () => {
   console.log(report);
   if (process.env.RECORD)
     writeFileSync("benchmark.json", JSON.stringify(report, null, 2) + "\n");
+});
+
+test("public teams share a limit and lose access when evaluation closes", async () => {
+  const key = await team();
+  assert.ok(key);
+  assert.equal((await request(key, "hi", { prompt_id: "p" })).status, 403);
+  const { takeAllowance } = await import("./lib/store.js");
+  await assert.rejects(takeAllowance("tokens", 120001), /evaluation_limit/);
+  process.env.ENABLE_EVAL_HOOKS = "0";
+  try {
+    assert.equal((await request(key, "hi")).status, 403);
+    assert.equal(
+      (await api("/api/eval/providers", undefined, "anonymous")).status,
+      401,
+    );
+  } finally {
+    process.env.ENABLE_EVAL_HOOKS = "1";
+  }
 });

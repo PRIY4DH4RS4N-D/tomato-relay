@@ -1,5 +1,6 @@
 import { catalog, providerKey } from "../lib/models.js";
 import {
+  hooksEnabled,
   blob,
   redis,
   uid,
@@ -23,10 +24,8 @@ async function dispatch(req, res, path, b) {
     return {
       ok: true,
       storage: blob ? "Private Blob" : redis ? "Redis" : "Temporary memory",
-      providers: names.filter(
-        (n) => providerKey(n) || oidc(),
-      ),
-      eval: env.ENABLE_EVAL_HOOKS === "1",
+      providers: names.filter((n) => providerKey(n) || oidc()),
+      eval: hooksEnabled(),
     };
   if (path === "/v1/models")
     return {
@@ -42,14 +41,19 @@ async function dispatch(req, res, path, b) {
       )?.[1],
       res,
     );
-  if (env.ENABLE_EVAL_HOOKS === "1") {
+  if (hooksEnabled()) {
     if (path === "/api/eval/providers") return { providers: names };
-    if (post && path === "/api/eval/team")
-      return create({
-        rpm: Math.min(100, b.rpm ?? 30),
-        budget_inr: Math.min(10, b.budget_inr ?? 1),
-        blocked_topics: b.blocked_topics ?? [],
-      });
+    if (post && path === "/api/eval/team") {
+      if (JSON.stringify(b).length > 2048) fail(413, "settings_too_large");
+      return create(
+        {
+          rpm: Math.min(100, b.rpm ?? 30),
+          budget_inr: Math.min(2, b.budget_inr ?? 1),
+          blocked_topics: b.blocked_topics ?? [],
+        },
+        true,
+      );
+    }
   }
   if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN)
     fail(401, "admin_required");
