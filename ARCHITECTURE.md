@@ -29,7 +29,7 @@ Team documents contain key digests, settings, per-key sliding windows, usage and
 
 ## Why can the cache miss?
 
-A hit needs a team match, valid TTL, matching route, model, generation options, conversation history and identifier or negation anchors. Only low-temperature, unstructured, nonstreaming, tool-free requests qualify. Exact text hashes work offline. Normalized OpenAI embedding vectors are compared by dot product when available. Similarity can still misclassify intent. Set ttl to zero for sensitive routes at team level. Embedding charges are outside the token ledger.
+A hit needs a team match, valid TTL, matching route, model, generation options, conversation history and identifier or negation anchors. Only low-temperature, unstructured, nonstreaming, tool-free requests qualify. Exact text hashes work offline. Normalized Gemini embedding vectors (OpenAI when no Gemini key is configured) are compared by dot product when available. Similarity can still misclassify intent. Set ttl to zero for sensitive routes at team level. Embedding charges are outside the token ledger.
 
 ## How does failover work?
 
@@ -39,4 +39,4 @@ SHADOW_RATE is a fraction from zero to one. Sampled ordinary text calls reserve 
 
 ## What fails first at ten times traffic?
 
-Blob contention on team holds and the shared 500-trace history. Switch the state adapter to Redis, partition trace ingestion, move eval jobs to a durable queue, enforce global evaluator limits and measure provider throughput before increasing concurrency. The current deployment combines service boundaries into a single function for ease of deployment.
+Blob contention on team holds and the shared 500-trace history. Switch the state adapter to Redis, partition trace ingestion, move eval jobs to a durable queue, monitor the shared evaluator allowance and measure provider throughput before increasing concurrency. The current deployment combines service boundaries into a single function for ease of deployment.
