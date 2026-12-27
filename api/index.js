@@ -1,3 +1,4 @@
+import { providerKey } from "../lib/models.js";
 import {
   blob,
   redis,
@@ -23,7 +24,7 @@ async function dispatch(req, res, path, b) {
       ok: true,
       storage: blob ? "Private Blob" : redis ? "Redis" : "Temporary memory",
       providers: names.filter(
-        (n) => env[n.toUpperCase() + "_API_KEY"] || oidc(),
+        (n) => providerKey(n) || oidc(),
       ),
       eval: env.ENABLE_EVAL_HOOKS === "1",
     };
