@@ -194,6 +194,7 @@ test("agent uses gateway tools and prevents duplicate refund", async () => {
   const a = await api("/api/refund", body),
     b = await api("/api/refund", body);
   assert.ok(a.order.refunded);
+  assert.match(a.answer, /INR 480/);
   assert.equal(a.order.receipt, b.order.receipt);
   assert.equal(a.traces.length, 3);
 });

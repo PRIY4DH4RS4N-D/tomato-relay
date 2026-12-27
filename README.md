@@ -33,7 +33,7 @@ curl "$BASE/v1/chat/completions" -H "Authorization: Bearer $TEAM_KEY" \
 
 Use the repository root as a Vercel project with the Other preset, public/ as static output and api/index.js as the function. Set ADMIN_TOKEN as a production secret. Connect a private Blob store or configure Upstash. Direct keys take precedence over Vercel AI Gateway OIDC. A configured identity still requires model access. Redeploy after editing environment variables.
 
-On 27 Dec 2026 the public page, health endpoint, authenticated team creation, private storage and trace retrieval were verified. Both live model attempts were denied by Vercel AI Gateway (403). Real generation, streaming, embeddings, evaluations and refunds still need live verification. The public evaluation hooks and shadow sampling are off by default.
+On 27 Dec 2026 the public page, health endpoint, authenticated team creation, private storage and trace retrieval were verified. Live Gemini 3.5 Flash Lite chat, streaming, OpenAI-to-Gemini fallback and refund tools passed. OpenAI model discovery succeeded but generation returned insufficient_quota. Live two-provider evaluation and semantic embeddings remain unverified. The public evaluation hooks and shadow sampling are off by default.
 
 Eight local tests passed. With 50 concurrent SSE calls to a local 40 ms HTTP mock, **50/50 completed**. The p95 server overhead was **2 ms** and client p95 was **655 ms**. Server overhead subtracts upstream fetch through the last forwarded chunk, including forwarding work. Client time includes connection setup, queueing and upstream time. This benchmark uses in-memory state and does not predict Blob latency. Use RECORD=1 with npm test to regenerate benchmark.json.
 
