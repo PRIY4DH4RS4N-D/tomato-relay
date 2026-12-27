@@ -1,0 +1,17 @@
+{
+  "name": "tomato-relay",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "start": "node local.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "@vercel/functions": "^4.0.8",
+    "ajv": "^8.21.0"
+  }
+}
