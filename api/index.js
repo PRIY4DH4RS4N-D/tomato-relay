@@ -1,4 +1,4 @@
-import { providerKey } from "../lib/models.js";
+import { catalog, providerKey } from "../lib/models.js";
 import {
   blob,
   redis,
@@ -53,6 +53,7 @@ async function dispatch(req, res, path, b) {
   }
   if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN)
     fail(401, "admin_required");
+  if (path === "/api/catalog") return Promise.all(names.map(catalog));
   if (post && path === "/api/teams") return create(b);
   const [, api, type, id, action, value] = path.split("/");
   if (type === "teams" && id) {
